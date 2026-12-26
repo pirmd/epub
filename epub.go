@@ -33,7 +33,10 @@ func Open(path string) (*Epub, error) {
 		return nil, err
 	}
 
-	e.rootfile = c.Rootfiles.FullPath
+	// The first rootfile is the default rendition.
+	if len(c.Rootfiles) > 0 {
+		e.rootfile = c.Rootfiles[0].FullPath
+	}
 
 	return e, nil
 }
